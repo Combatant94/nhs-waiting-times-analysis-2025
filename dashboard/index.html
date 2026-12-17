@@ -95,7 +95,8 @@
   <div class="stat-row" id="statRow"></div>
 
   <div class="callout">
-    <b>Data-quality finding:</b> 77.8% of patient records fall into an "Other" wait-band category that the source data's band labels couldn't cleanly classify into the standard 0–18 / 18–52 / 52+ week buckets — a data-quality issue significant enough to flag before drawing conclusions from the "on target" figures alone.
+    <b>Read this first:</b> 77.8% of patients sit in the "Other" group. This is not an NHS data problem. It comes from my own grouping rule, which only recognised 12 of the 104 waiting-time labels in the data (it caught "Gt 00 To 01 Weeks" but missed labels like "Gt 03 To 04 Weeks"). So the 0–18, 18–52 and 52+ week shares below are incomplete, and the 17.6% "within 18 weeks" figure should not be read as performance against the NHS target.
+    <br><br><b>Next step:</b> rewrite the rule as a proper range check on weeks, re-run it, and only then compare trusts against the 18-week target.
   </div>
 
   <div class="card">
@@ -147,9 +148,9 @@ document.getElementById('metaLine').textContent =
 
 document.getElementById('statRow').innerHTML = `
   <div class="stat"><div class="num">${Math.round(DATA.totalPatients/1000000)}M</div><div class="lbl">Total patient-records, Apr\u2013Jul 2025</div></div>
-  <div class="stat"><div class="num good">${DATA.categorySummary['0-18 Weeks'].pct}%</div><div class="lbl">Seen within 0\u201318 weeks</div></div>
+  <div class="stat"><div class="num good">${DATA.categorySummary['0-18 Weeks'].pct}%</div><div class="lbl">0\u201318 weeks (incomplete, see note)</div></div>
   <div class="stat"><div class="num warn">${DATA.categorySummary['52+ Weeks'].pct}%</div><div class="lbl">Waited 52+ weeks</div></div>
-  <div class="stat"><div class="num accent">${DATA.categorySummary['Other'].pct}%</div><div class="lbl">Unclassified "Other" band \u2014 data-quality issue</div></div>
+  <div class="stat"><div class="num accent">${DATA.categorySummary['Other'].pct}%</div><div class="lbl">"Other": missed by my grouping rule (see note)</div></div>
 `;
 
 const colors = { '0-18 Weeks':'#2E6B4C', '18-52 Weeks':'#1F3A5C', '52+ Weeks':'#B5801F', 'Other':'#8A2E1F' };
